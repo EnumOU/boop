@@ -1,0 +1,820 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A27434423B3C4E08A1CE5EDB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DF276DABD32646E59FD7FFC5 /* PrivacyInfo.xcprivacy */; };
+		1FD663A6DBC44F15AFB69B86 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DF276DABD32646E59FD7FFC5 /* PrivacyInfo.xcprivacy */; };
+		D274E07F93F84C1E9FAFCD30 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DF276DABD32646E59FD7FFC5 /* PrivacyInfo.xcprivacy */; };
+		1D5CBC8FC73F48D7A12BC953 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DF276DABD32646E59FD7FFC5 /* PrivacyInfo.xcprivacy */; };
+		142C9882F4D8E09A92B6297C /* BoopApp.swift */ = {isa = PBXBuildFile; fileRef = BB6FD9C67A7233B427BFA293 /* BoopApp.swift */; };
+		4AEA421BEAB0DE42F578D6B7 /* BoopPhoneController.swift */ = {isa = PBXBuildFile; fileRef = B487E752AF4410B6BAA25EF0 /* BoopPhoneController.swift */; };
+		69C0055D153796FB983CC01A /* BoopAlarmMetadata.swift */ = {isa = PBXBuildFile; fileRef = 98F4A9D2460C93D52C1BE267 /* BoopAlarmMetadata.swift */; };
+		CCEEAD2F3D780EEC17CACD79 /* BoopAlarmKitService.swift */ = {isa = PBXBuildFile; fileRef = 1CA314F13B417DBAE23EA975 /* BoopAlarmKitService.swift */; };
+		2BF37C83ECDC077221AAEF98 /* BoopPhoneConnectivityService.swift */ = {isa = PBXBuildFile; fileRef = 441B3281CF14CD4D1926871F /* BoopPhoneConnectivityService.swift */; };
+		762149684563ABDA95F3FF7E /* BoopPhoneFeedbackService.swift */ = {isa = PBXBuildFile; fileRef = E16BAF17C037D5941E6C607A /* BoopPhoneFeedbackService.swift */; };
+		6B9FA61F78F6265EA27A7511 /* BoopPhoneRootView.swift */ = {isa = PBXBuildFile; fileRef = 0DCC39ACE79C37EA0BF92651 /* BoopPhoneRootView.swift */; };
+		547196DFC3847CFFB87EB697 /* BoopSettingsSheet.swift */ = {isa = PBXBuildFile; fileRef = 97F352121D29A98466DEF5F3 /* BoopSettingsSheet.swift */; };
+		BA0BAE6A5906E2E913561082 /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = F45F708AAB241DA347B41ADC /* Assets.xcassets */; };
+		180AEBBBD7F99337DF2050A4 /* BoopCore */ = {isa = PBXBuildFile; productRef = FD556A6F977E9ECBE7A040B8 /* BoopCore */; };
+		FDB319B3F37383EF3344ABE9 /* BoopWidgets.appex */ = {isa = PBXBuildFile; fileRef = 21EDDF2AFBA246EDAA33BDDB /* BoopWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B97188F722603714718B8E5E /* BoopWatch.app */ = {isa = PBXBuildFile; fileRef = C22F7CE65085B67B085D315A /* BoopWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		6079E4BC50352F800CA01AAF /* BoopAlarmMetadata.swift */ = {isa = PBXBuildFile; fileRef = 98F4A9D2460C93D52C1BE267 /* BoopAlarmMetadata.swift */; };
+		C96D7E7C66ED6DBD30620681 /* BoopWidgetsBundle.swift */ = {isa = PBXBuildFile; fileRef = 1C877467D9CD6B70244220BA /* BoopWidgetsBundle.swift */; };
+		AE6F77D6F2401F5B06132D74 /* BoopAlarmLiveActivity.swift */ = {isa = PBXBuildFile; fileRef = D6466AD9CD840EF5FEC0E91E /* BoopAlarmLiveActivity.swift */; };
+		1FFD6EC7B9B9A1E9955D832E /* BoopQuickLaunchWidget.swift */ = {isa = PBXBuildFile; fileRef = BAF7FFC8D6A02116BE35B9A8 /* BoopQuickLaunchWidget.swift */; };
+		771BD3F50D8EBF8F988DB6B6 /* BoopCore */ = {isa = PBXBuildFile; productRef = 8F65FC77FD1826508E7A52AF /* BoopCore */; };
+		4532B72214C6BA9A0EC0E172 /* BoopWatchApp.swift */ = {isa = PBXBuildFile; fileRef = 17E22AF1D1005E857AFBF483 /* BoopWatchApp.swift */; };
+		BD81A0BFB8820F66998A939D /* BoopWatchController.swift */ = {isa = PBXBuildFile; fileRef = 89225D413D2631932A55D71B /* BoopWatchController.swift */; };
+		F92A0B5B32C7AA22CC5A2453 /* BoopWatchConnectivityService.swift */ = {isa = PBXBuildFile; fileRef = 35759C5238BCD3C60529348D /* BoopWatchConnectivityService.swift */; };
+		F2B73970B5FBA63ABD1538C1 /* BoopWatchFeedbackService.swift */ = {isa = PBXBuildFile; fileRef = 8C9E7A2BD78C066005C4EA6E /* BoopWatchFeedbackService.swift */; };
+		7D62C36DFBA0A6CA3F7F8BF6 /* BoopWatchNotificationService.swift */ = {isa = PBXBuildFile; fileRef = 86DEA700A501C90898A82574 /* BoopWatchNotificationService.swift */; };
+		452515298F68FE2CD769AA1F /* BoopWatchRootView.swift */ = {isa = PBXBuildFile; fileRef = C6AB0832350700FFC59E330E /* BoopWatchRootView.swift */; };
+		E94A215042395C509A5594A0 /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = 5CA012B093E8CA38E8BD64D8 /* Assets.xcassets */; };
+		C8050C57590BEDB4C28CB600 /* BoopCore */ = {isa = PBXBuildFile; productRef = AC4B01B38241E68D28A4E8C7 /* BoopCore */; };
+		D29FB1E36A2AF49F0D694A33 /* BoopWatchWidgets.appex */ = {isa = PBXBuildFile; fileRef = 04E627876A88B07D38BAD5A1 /* BoopWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		942E771DF5F5F1258A544476 /* BoopWatchComplication.swift */ = {isa = PBXBuildFile; fileRef = 829594A5F571B3D46240422C /* BoopWatchComplication.swift */; };
+		19F9D9BBFF6B96497E835EF8 /* BoopCore */ = {isa = PBXBuildFile; productRef = 3ECAE3E4C1D356E9CF56D9CD /* BoopCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B4382BB2488FDBB28D54E9CF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 364045D070D809AF3D892E74 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6BF0A255D6564067D7C42F27;
+			remoteInfo = BoopWidgets;
+		};
+		1DE05EDC6840D2A4FC27FF5F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 364045D070D809AF3D892E74 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C8150658BA61269A7BA97CE9;
+			remoteInfo = BoopWatch;
+		};
+		97A11EDE2E08FE683F5EB82C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 364045D070D809AF3D892E74 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3B9D6917C34E7B836C8D84AC;
+			remoteInfo = BoopWatchWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E59E4D304D6A5A957609B240 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				FDB319B3F37383EF3344ABE9 /* BoopWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		70AA40D11735391ADC470EA7 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				B97188F722603714718B8E5E /* BoopWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		30CE7E7D059926A75007B0B7 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D29FB1E36A2AF49F0D694A33 /* BoopWatchWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		DF276DABD32646E59FD7FFC5 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		F45F708AAB241DA347B41ADC /* Boop/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "Boop/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		63D44CC10E956063D52242B5 /* Boop/Boop.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "Boop.entitlements"; path = "Boop/Boop.entitlements"; sourceTree = SOURCE_ROOT; };
+		BB6FD9C67A7233B427BFA293 /* Boop/BoopApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopApp.swift"; path = "Boop/BoopApp.swift"; sourceTree = SOURCE_ROOT; };
+		B487E752AF4410B6BAA25EF0 /* Boop/BoopPhoneController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopPhoneController.swift"; path = "Boop/BoopPhoneController.swift"; sourceTree = SOURCE_ROOT; };
+		9D5228EC7BEEB03308B62CC2 /* Boop/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "Boop/Info.plist"; sourceTree = SOURCE_ROOT; };
+		1CA314F13B417DBAE23EA975 /* Boop/Services/BoopAlarmKitService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopAlarmKitService.swift"; path = "Boop/Services/BoopAlarmKitService.swift"; sourceTree = SOURCE_ROOT; };
+		441B3281CF14CD4D1926871F /* Boop/Services/BoopPhoneConnectivityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopPhoneConnectivityService.swift"; path = "Boop/Services/BoopPhoneConnectivityService.swift"; sourceTree = SOURCE_ROOT; };
+		E16BAF17C037D5941E6C607A /* Boop/Services/BoopPhoneFeedbackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopPhoneFeedbackService.swift"; path = "Boop/Services/BoopPhoneFeedbackService.swift"; sourceTree = SOURCE_ROOT; };
+		98F4A9D2460C93D52C1BE267 /* Boop/Shared/BoopAlarmMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopAlarmMetadata.swift"; path = "Boop/Shared/BoopAlarmMetadata.swift"; sourceTree = SOURCE_ROOT; };
+		0DCC39ACE79C37EA0BF92651 /* Boop/Views/BoopPhoneRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopPhoneRootView.swift"; path = "Boop/Views/BoopPhoneRootView.swift"; sourceTree = SOURCE_ROOT; };
+		97F352121D29A98466DEF5F3 /* Boop/Views/BoopSettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopSettingsSheet.swift"; path = "Boop/Views/BoopSettingsSheet.swift"; sourceTree = SOURCE_ROOT; };
+		5CA012B093E8CA38E8BD64D8 /* BoopWatch/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "BoopWatch/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		7526143CD2E9227773C523F0 /* BoopWatch/BoopWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "BoopWatch.entitlements"; path = "BoopWatch/BoopWatch.entitlements"; sourceTree = SOURCE_ROOT; };
+		17E22AF1D1005E857AFBF483 /* BoopWatch/BoopWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopWatchApp.swift"; path = "BoopWatch/BoopWatchApp.swift"; sourceTree = SOURCE_ROOT; };
+		89225D413D2631932A55D71B /* BoopWatch/BoopWatchController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopWatchController.swift"; path = "BoopWatch/BoopWatchController.swift"; sourceTree = SOURCE_ROOT; };
+		521BA13FD17C6E777905386E /* BoopWatch/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "BoopWatch/Info.plist"; sourceTree = SOURCE_ROOT; };
+		35759C5238BCD3C60529348D /* BoopWatch/Services/BoopWatchConnectivityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopWatchConnectivityService.swift"; path = "BoopWatch/Services/BoopWatchConnectivityService.swift"; sourceTree = SOURCE_ROOT; };
+		8C9E7A2BD78C066005C4EA6E /* BoopWatch/Services/BoopWatchFeedbackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopWatchFeedbackService.swift"; path = "BoopWatch/Services/BoopWatchFeedbackService.swift"; sourceTree = SOURCE_ROOT; };
+		86DEA700A501C90898A82574 /* BoopWatch/Services/BoopWatchNotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopWatchNotificationService.swift"; path = "BoopWatch/Services/BoopWatchNotificationService.swift"; sourceTree = SOURCE_ROOT; };
+		C6AB0832350700FFC59E330E /* BoopWatch/Views/BoopWatchRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopWatchRootView.swift"; path = "BoopWatch/Views/BoopWatchRootView.swift"; sourceTree = SOURCE_ROOT; };
+		829594A5F571B3D46240422C /* BoopWatchWidgets/BoopWatchComplication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopWatchComplication.swift"; path = "BoopWatchWidgets/BoopWatchComplication.swift"; sourceTree = SOURCE_ROOT; };
+		E7FA6DA2F059B51BFE76B2D1 /* BoopWatchWidgets/BoopWatchWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "BoopWatchWidgets.entitlements"; path = "BoopWatchWidgets/BoopWatchWidgets.entitlements"; sourceTree = SOURCE_ROOT; };
+		8E4B017A7A6F84D249656CCA /* BoopWatchWidgets/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "BoopWatchWidgets/Info.plist"; sourceTree = SOURCE_ROOT; };
+		D6466AD9CD840EF5FEC0E91E /* BoopWidgets/BoopAlarmLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopAlarmLiveActivity.swift"; path = "BoopWidgets/BoopAlarmLiveActivity.swift"; sourceTree = SOURCE_ROOT; };
+		BAF7FFC8D6A02116BE35B9A8 /* BoopWidgets/BoopQuickLaunchWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopQuickLaunchWidget.swift"; path = "BoopWidgets/BoopQuickLaunchWidget.swift"; sourceTree = SOURCE_ROOT; };
+		08459CE223D4A8BDC894F97C /* BoopWidgets/BoopWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "BoopWidgets.entitlements"; path = "BoopWidgets/BoopWidgets.entitlements"; sourceTree = SOURCE_ROOT; };
+		1C877467D9CD6B70244220BA /* BoopWidgets/BoopWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BoopWidgetsBundle.swift"; path = "BoopWidgets/BoopWidgetsBundle.swift"; sourceTree = SOURCE_ROOT; };
+		00BECB094D781048622B4B7B /* BoopWidgets/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "BoopWidgets/Info.plist"; sourceTree = SOURCE_ROOT; };
+		24C8DD8D183A6DC20B92AA6F /* Boop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Boop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		21EDDF2AFBA246EDAA33BDDB /* BoopWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BoopWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C22F7CE65085B67B085D315A /* BoopWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BoopWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		04E627876A88B07D38BAD5A1 /* BoopWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BoopWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A8DD0971C9C50FBD5DCE6368 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				180AEBBBD7F99337DF2050A4 /* BoopCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BD175E20910E0C89084914F2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				771BD3F50D8EBF8F988DB6B6 /* BoopCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C6F57F780A3395B4F38F265C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C8050C57590BEDB4C28CB600 /* BoopCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8BB05C1DB485E8D6697B4850 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				19F9D9BBFF6B96497E835EF8 /* BoopCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		518DA81DB9B99529C0C0AEBE = {
+			isa = PBXGroup;
+			children = (
+				8A65AFA2B49C994351DF4A85 /* Boop */,
+				1B7C4C1804CE0C46F5AE2A00 /* BoopWidgets */,
+				A8778F2D5DFA92B98252E97F /* BoopWatch */,
+				BE1F9C5651552CF45D0E05A8 /* BoopWatchWidgets */,
+				DF276DABD32646E59FD7FFC5 /* PrivacyInfo.xcprivacy */,
+				2F3A6B1E78F896718625FF06 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2F3A6B1E78F896718625FF06 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				24C8DD8D183A6DC20B92AA6F /* Boop.app */,
+				21EDDF2AFBA246EDAA33BDDB /* BoopWidgets.appex */,
+				C22F7CE65085B67B085D315A /* BoopWatch.app */,
+				04E627876A88B07D38BAD5A1 /* BoopWatchWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8A65AFA2B49C994351DF4A85 /* Boop */ = {
+			isa = PBXGroup;
+			children = (
+				F45F708AAB241DA347B41ADC,
+				63D44CC10E956063D52242B5,
+				BB6FD9C67A7233B427BFA293,
+				B487E752AF4410B6BAA25EF0,
+				9D5228EC7BEEB03308B62CC2,
+				1CA314F13B417DBAE23EA975,
+				441B3281CF14CD4D1926871F,
+				E16BAF17C037D5941E6C607A,
+				98F4A9D2460C93D52C1BE267,
+				0DCC39ACE79C37EA0BF92651,
+				97F352121D29A98466DEF5F3,
+			);
+			name = Boop;
+			sourceTree = "<group>";
+		};
+		1B7C4C1804CE0C46F5AE2A00 /* BoopWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				D6466AD9CD840EF5FEC0E91E,
+				BAF7FFC8D6A02116BE35B9A8,
+				08459CE223D4A8BDC894F97C,
+				1C877467D9CD6B70244220BA,
+				00BECB094D781048622B4B7B,
+			);
+			name = BoopWidgets;
+			sourceTree = "<group>";
+		};
+		A8778F2D5DFA92B98252E97F /* BoopWatch */ = {
+			isa = PBXGroup;
+			children = (
+				5CA012B093E8CA38E8BD64D8,
+				7526143CD2E9227773C523F0,
+				17E22AF1D1005E857AFBF483,
+				89225D413D2631932A55D71B,
+				521BA13FD17C6E777905386E,
+				35759C5238BCD3C60529348D,
+				8C9E7A2BD78C066005C4EA6E,
+				86DEA700A501C90898A82574,
+				C6AB0832350700FFC59E330E,
+			);
+			name = BoopWatch;
+			sourceTree = "<group>";
+		};
+		BE1F9C5651552CF45D0E05A8 /* BoopWatchWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				829594A5F571B3D46240422C,
+				E7FA6DA2F059B51BFE76B2D1,
+				8E4B017A7A6F84D249656CCA,
+			);
+			name = BoopWatchWidgets;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7F45B3FCE3D3CD3E1D0D56FA /* Boop */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 755E69651F665E95B34626A4 /* Build configuration list for PBXNativeTarget "Boop" */;
+			buildPhases = (
+				E8C1196C32515C80EB512494 /* Sources */,
+				A8DD0971C9C50FBD5DCE6368 /* Frameworks */,
+				C57D2EC9810DDCB9FA08F6DB /* Resources */,
+				E59E4D304D6A5A957609B240 /* Embed Foundation Extensions */,
+				70AA40D11735391ADC470EA7 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3B4B70D2717A60DC33B02970 /* PBXTargetDependency */,
+				39300FD1712E3D111BAD45CA /* PBXTargetDependency */,
+			);
+			name = Boop;
+			packageProductDependencies = (
+				FD556A6F977E9ECBE7A040B8 /* BoopCore */,
+			);
+			productName = Boop;
+			productReference = 24C8DD8D183A6DC20B92AA6F /* Boop.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6BF0A255D6564067D7C42F27 /* BoopWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 33A5074FFB5523B73290412F /* Build configuration list for PBXNativeTarget "BoopWidgets" */;
+			buildPhases = (
+				85C3CCDE043522C3A6822D2A /* Sources */,
+				BD175E20910E0C89084914F2 /* Frameworks */,
+				6F77D609261967D2BE40E5CD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BoopWidgets;
+			packageProductDependencies = (
+				8F65FC77FD1826508E7A52AF /* BoopCore */,
+			);
+			productName = BoopWidgets;
+			productReference = 21EDDF2AFBA246EDAA33BDDB /* BoopWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C8150658BA61269A7BA97CE9 /* BoopWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E8922C70E1AB899E9250DCE8 /* Build configuration list for PBXNativeTarget "BoopWatch" */;
+			buildPhases = (
+				3316E3AB1679E2C386110124 /* Sources */,
+				C6F57F780A3395B4F38F265C /* Frameworks */,
+				3ACAC25AD43B30F56389AE7D /* Resources */,
+				30CE7E7D059926A75007B0B7 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EC16D9C761F80BE63B829A75 /* PBXTargetDependency */,
+			);
+			name = BoopWatch;
+			packageProductDependencies = (
+				AC4B01B38241E68D28A4E8C7 /* BoopCore */,
+			);
+			productName = BoopWatch;
+			productReference = C22F7CE65085B67B085D315A /* BoopWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		3B9D6917C34E7B836C8D84AC /* BoopWatchWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0E8BA1A98E00B3EB96CA68E /* Build configuration list for PBXNativeTarget "BoopWatchWidgets" */;
+			buildPhases = (
+				33843AFB5C710A56F5F3E8CB /* Sources */,
+				8BB05C1DB485E8D6697B4850 /* Frameworks */,
+				B07B2978414A0EA8E6A956DF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BoopWatchWidgets;
+			packageProductDependencies = (
+				3ECAE3E4C1D356E9CF56D9CD /* BoopCore */,
+			);
+			productName = BoopWatchWidgets;
+			productReference = 04E627876A88B07D38BAD5A1 /* BoopWatchWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		364045D070D809AF3D892E74 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					7F45B3FCE3D3CD3E1D0D56FA = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					6BF0A255D6564067D7C42F27 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					C8150658BA61269A7BA97CE9 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					3B9D6917C34E7B836C8D84AC = {
+						CreatedOnToolsVersion = 26.0;
+					};
+				};
+			};
+			buildConfigurationList = 7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "Boop" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 518DA81DB9B99529C0C0AEBE;
+			packageReferences = (
+				1E8D6A7A2078D7445DFE7367 /* XCLocalSwiftPackageReference "Packages/BoopCore" */,
+			);
+			productRefGroup = 2F3A6B1E78F896718625FF06 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7F45B3FCE3D3CD3E1D0D56FA /* Boop */,
+				6BF0A255D6564067D7C42F27 /* BoopWidgets */,
+				C8150658BA61269A7BA97CE9 /* BoopWatch */,
+				3B9D6917C34E7B836C8D84AC /* BoopWatchWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C57D2EC9810DDCB9FA08F6DB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A27434423B3C4E08A1CE5EDB /* PrivacyInfo.xcprivacy in Resources */,
+				BA0BAE6A5906E2E913561082,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F77D609261967D2BE40E5CD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1FD663A6DBC44F15AFB69B86 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3ACAC25AD43B30F56389AE7D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D274E07F93F84C1E9FAFCD30 /* PrivacyInfo.xcprivacy in Resources */,
+				E94A215042395C509A5594A0,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B07B2978414A0EA8E6A956DF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1D5CBC8FC73F48D7A12BC953 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E8C1196C32515C80EB512494 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				142C9882F4D8E09A92B6297C,
+				4AEA421BEAB0DE42F578D6B7,
+				69C0055D153796FB983CC01A,
+				CCEEAD2F3D780EEC17CACD79,
+				2BF37C83ECDC077221AAEF98,
+				762149684563ABDA95F3FF7E,
+				6B9FA61F78F6265EA27A7511,
+				547196DFC3847CFFB87EB697,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		85C3CCDE043522C3A6822D2A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6079E4BC50352F800CA01AAF,
+				C96D7E7C66ED6DBD30620681,
+				AE6F77D6F2401F5B06132D74,
+				1FFD6EC7B9B9A1E9955D832E,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3316E3AB1679E2C386110124 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4532B72214C6BA9A0EC0E172,
+				BD81A0BFB8820F66998A939D,
+				F92A0B5B32C7AA22CC5A2453,
+				F2B73970B5FBA63ABD1538C1,
+				7D62C36DFBA0A6CA3F7F8BF6,
+				452515298F68FE2CD769AA1F,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		33843AFB5C710A56F5F3E8CB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				942E771DF5F5F1258A544476,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3B4B70D2717A60DC33B02970 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6BF0A255D6564067D7C42F27 /* BoopWidgets */;
+			targetProxy = B4382BB2488FDBB28D54E9CF /* PBXContainerItemProxy */;
+		};
+		39300FD1712E3D111BAD45CA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C8150658BA61269A7BA97CE9 /* BoopWatch */;
+			targetProxy = 1DE05EDC6840D2A4FC27FF5F /* PBXContainerItemProxy */;
+		};
+		EC16D9C761F80BE63B829A75 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3B9D6917C34E7B836C8D84AC /* BoopWatchWidgets */;
+			targetProxy = 97A11EDE2E08FE683F5EB82C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		969595A508627F35A110362C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				BOOP_APP_ID = org.example.boop;
+				BOOP_USE_GROUP = NO;
+				"BOOP_USE_GROUP[sdk=*simulator*]" = YES;
+				BOOP_GROUP_YES = "group.$(BOOP_APP_ID).shared";
+				BOOP_GROUP = "$(BOOP_GROUP_$(BOOP_USE_GROUP))";
+				BOOP_ENTITLEMENTS_YES = "$(TARGET_NAME)/$(TARGET_NAME).entitlements";
+				CODE_SIGN_ENTITLEMENTS = "$(BOOP_ENTITLEMENTS_$(BOOP_USE_GROUP))";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		4C95F91A6D5CD87BB5DB8FDD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				BOOP_APP_ID = org.example.boop;
+				BOOP_USE_GROUP = NO;
+				"BOOP_USE_GROUP[sdk=*simulator*]" = YES;
+				BOOP_GROUP_YES = "group.$(BOOP_APP_ID).shared";
+				BOOP_GROUP = "$(BOOP_GROUP_$(BOOP_USE_GROUP))";
+				BOOP_ENTITLEMENTS_YES = "$(TARGET_NAME)/$(TARGET_NAME).entitlements";
+				CODE_SIGN_ENTITLEMENTS = "$(BOOP_ENTITLEMENTS_$(BOOP_USE_GROUP))";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		3F26D0A3A686698DE34CF197 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Boop/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BOOP_APP_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		05E668DDAA846C804015AFAA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Boop/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BOOP_APP_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		B79E3A6E5971AC3EF5DA3B59 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BoopWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BOOP_APP_ID).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AD32672C8A754DA114DC8E20 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BoopWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BOOP_APP_ID).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		BA0EDA7693321C4BF44AD1CD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BoopWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BOOP_APP_ID).watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		DD4D99693143C268F6820290 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BoopWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BOOP_APP_ID).watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		26BDFEBC00472C63F182D0D2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BoopWatchWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BOOP_APP_ID).watchkitapp.widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		41D0CBAC885203E2CA6EAF53 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BoopWatchWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BOOP_APP_ID).watchkitapp.widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "Boop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				969595A508627F35A110362C /* Debug */,
+				4C95F91A6D5CD87BB5DB8FDD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		755E69651F665E95B34626A4 /* Build configuration list for PBXNativeTarget "Boop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3F26D0A3A686698DE34CF197 /* Debug */,
+				05E668DDAA846C804015AFAA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		33A5074FFB5523B73290412F /* Build configuration list for PBXNativeTarget "BoopWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B79E3A6E5971AC3EF5DA3B59 /* Debug */,
+				AD32672C8A754DA114DC8E20 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E8922C70E1AB899E9250DCE8 /* Build configuration list for PBXNativeTarget "BoopWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA0EDA7693321C4BF44AD1CD /* Debug */,
+				DD4D99693143C268F6820290 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C0E8BA1A98E00B3EB96CA68E /* Build configuration list for PBXNativeTarget "BoopWatchWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				26BDFEBC00472C63F182D0D2 /* Debug */,
+				41D0CBAC885203E2CA6EAF53 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		1E8D6A7A2078D7445DFE7367 /* XCLocalSwiftPackageReference "Packages/BoopCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/BoopCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		FD556A6F977E9ECBE7A040B8 /* BoopCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1E8D6A7A2078D7445DFE7367 /* XCLocalSwiftPackageReference "Packages/BoopCore" */;
+			productName = BoopCore;
+		};
+		8F65FC77FD1826508E7A52AF /* BoopCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1E8D6A7A2078D7445DFE7367 /* XCLocalSwiftPackageReference "Packages/BoopCore" */;
+			productName = BoopCore;
+		};
+		AC4B01B38241E68D28A4E8C7 /* BoopCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1E8D6A7A2078D7445DFE7367 /* XCLocalSwiftPackageReference "Packages/BoopCore" */;
+			productName = BoopCore;
+		};
+		3ECAE3E4C1D356E9CF56D9CD /* BoopCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1E8D6A7A2078D7445DFE7367 /* XCLocalSwiftPackageReference "Packages/BoopCore" */;
+			productName = BoopCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 364045D070D809AF3D892E74 /* Project object */;
+}

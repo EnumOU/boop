@@ -1,0 +1,14 @@
+.DS_Store
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+.build/
+.swiftpm/
+*.p8
+*.p12
+*.mobileprovision
+*.xcarchive
+*.ipa
+*.dSYM
+.env*
