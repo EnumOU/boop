@@ -8,6 +8,9 @@ struct BoopApp: App {
     var body: some Scene {
         WindowGroup {
             BoopPhoneRootView(controller: controller)
+                #if os(iOS)
+                .task { await EnumSupportSections.observeTips() }
+                #endif
                 .onOpenURL { url in
                     controller.handleDeepLink(url)
                 }

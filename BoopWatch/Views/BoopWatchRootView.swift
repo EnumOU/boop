@@ -59,6 +59,7 @@ struct BoopWatchRootView: View {
                                 .buttonStyle(.plain)
                             }
                         }
+                        EnumHelpLinks()
                     }
                 }
                 .navigationTitle("Customize")

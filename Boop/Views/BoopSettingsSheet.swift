@@ -145,6 +145,8 @@ struct BoopSettingsSheet: View {
                     }
                 }
 
+                EnumSupportSections()
+
                 Section {
                     Button("Reset to Defaults", role: .destructive) {
                         draft = .default

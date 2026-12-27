@@ -20,6 +20,12 @@ Apple Watch can also receive the iPhone system alarm. Its layout is controlled b
 
 You can adjust the presets, timing, voice feedback and appearance in Settings. On the watch, hold the idle screen to change the theme.
 
+## Help and feedback
+
+[Get help](https://enum.ee/support.html?app=boop) · [Send feedback privately](https://enum.ee/feedback.html?app=boop) · [Support our work](https://enum.ee/contribute.html)
+
+You can also send feedback in Settings. Leave out passwords, recovery phrases and other sensitive information.
+
 ## Run locally
 
 Open [Boop.xcodeproj](Boop.xcodeproj) in Xcode 26 or newer. Install the iOS and watchOS SDKs. Choose the **Boop** scheme and an iPhone simulator running iOS 26 or newer. For the watch, choose **BoopWatch** and a watchOS 26 or newer simulator.

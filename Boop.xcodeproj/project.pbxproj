@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E00000000000000000000003 /* EnumSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000001 /* EnumSupport.swift */; };
+		E00000000000000000000002 /* EnumSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00000000000000000000001 /* EnumSupport.swift */; };
 		A27434423B3C4E08A1CE5EDB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DF276DABD32646E59FD7FFC5 /* PrivacyInfo.xcprivacy */; };
 		1FD663A6DBC44F15AFB69B86 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DF276DABD32646E59FD7FFC5 /* PrivacyInfo.xcprivacy */; };
 		D274E07F93F84C1E9FAFCD30 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DF276DABD32646E59FD7FFC5 /* PrivacyInfo.xcprivacy */; };
@@ -102,6 +104,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		E00000000000000000000001 /* EnumSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnumSupport.swift; sourceTree = SOURCE_ROOT; };
 		DF276DABD32646E59FD7FFC5 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		F45F708AAB241DA347B41ADC /* Boop/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "Boop/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
 		63D44CC10E956063D52242B5 /* Boop/Boop.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "Boop.entitlements"; path = "Boop/Boop.entitlements"; sourceTree = SOURCE_ROOT; };
@@ -210,6 +213,7 @@
 				98F4A9D2460C93D52C1BE267,
 				0DCC39ACE79C37EA0BF92651,
 				97F352121D29A98466DEF5F3,
+				E00000000000000000000001 /* EnumSupport.swift */,
 			);
 			name = Boop;
 			sourceTree = "<group>";
@@ -439,6 +443,7 @@
 				762149684563ABDA95F3FF7E,
 				6B9FA61F78F6265EA27A7511,
 				547196DFC3847CFFB87EB697,
+				E00000000000000000000002 /* EnumSupport.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -463,6 +468,7 @@
 				F2B73970B5FBA63ABD1538C1,
 				7D62C36DFBA0A6CA3F7F8BF6,
 				452515298F68FE2CD769AA1F,
+				E00000000000000000000003 /* EnumSupport.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
