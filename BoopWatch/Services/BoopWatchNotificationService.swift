@@ -3,7 +3,7 @@ import UserNotifications
 
 @MainActor
 final class BoopWatchNotificationService {
-    static let categoryID = "BOOP_WATCH_TIMER_RINGING"
+    nonisolated static let categoryID = "BOOP_WATCH_TIMER_RINGING"
     static let stopActionID = "BOOP_WATCH_ACTION_STOP"
     static let snoozeActionID = "BOOP_WATCH_ACTION_SNOOZE"
 
@@ -18,19 +18,20 @@ final class BoopWatchNotificationService {
         _ = try? await center.requestAuthorization(options: [.alert, .sound])
     }
 
-    func scheduleTimerNotification(duration: TimeInterval, label: String) async {
+    func scheduleTimerNotification(id: UUID, duration: TimeInterval, label: String) {
         cancelTimerNotification()
         let center = UNUserNotificationCenter.current()
         let content = UNMutableNotificationContent()
         content.title = "Boop · \(label) Done"
-        content.body = "Boop to stop or snooze +1 min."
+        content.body = "Tap red to stop or yellow to snooze."
+        content.userInfo = ["timerID": id.uuidString]
         content.sound = .default
         content.interruptionLevel = .timeSensitive
         content.categoryIdentifier = Self.categoryID
 
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, duration), repeats: false)
         let request = UNNotificationRequest(identifier: notificationID, content: content, trigger: trigger)
-        try? await center.add(request)
+        center.add(request, withCompletionHandler: nil)
     }
 
     func cancelTimerNotification() {
@@ -42,7 +43,7 @@ final class BoopWatchNotificationService {
     private func registerCategories() {
         let snooze = UNNotificationAction(
             identifier: Self.snoozeActionID,
-            title: "+1 Min",
+            title: "Snooze",
             options: []
         )
         let stop = UNNotificationAction(
@@ -52,7 +53,7 @@ final class BoopWatchNotificationService {
         )
         let category = UNNotificationCategory(
             identifier: Self.categoryID,
-            actions: [snooze, stop],
+            actions: [stop, snooze],
             intentIdentifiers: [],
             options: [.customDismissAction]
         )

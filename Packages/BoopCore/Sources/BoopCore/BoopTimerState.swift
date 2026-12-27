@@ -60,6 +60,24 @@ public struct BoopTimerSnapshot: Codable, Equatable, Sendable {
         return false
     }
 
+    /// A system action may arrive while suspended, before the next timer tick.
+    public func acceptsAlarmAction(timerID: String, at now: Date) -> Bool {
+        guard UUID(uuidString: timerID) == self.timerID else { return false }
+        switch mode {
+        case .ringing:
+            return true
+        case .running(_, let end, _):
+            return (0...BoopTimerEngine.staleRingingThreshold).contains(now.timeIntervalSince(end))
+        default:
+            return false
+        }
+    }
+
+    /// Leave time to withdraw the system alert before it can cover the foreground controls.
+    public func needsForegroundAlarm(at now: Date) -> Bool {
+        isRinging || (isRunning && remainingTime(at: now) <= 2)
+    }
+
     public var isActiveOrArming: Bool {
         !isIdle
     }

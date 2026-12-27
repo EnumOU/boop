@@ -101,6 +101,81 @@ struct BoopTimerEngineTests {
         #expect(engine.snapshot.isIdle)
     }
 
+    @Test("Foreground controls take over at expiry and release on pause, extension, snooze or stop")
+    func foregroundAlarmWindow() {
+        var phone = BoopTimerEngine(origin: .iPhone)
+        let start = Date(timeIntervalSince1970: 22_000)
+        phone.startImmediate(duration: 60, label: "Quick", now: start)
+        let nearEnd = start.addingTimeInterval(58)
+        #expect(!phone.snapshot.needsForegroundAlarm(at: start))
+        #expect(phone.snapshot.needsForegroundAlarm(at: nearEnd))
+        phone.togglePauseResume(now: nearEnd)
+        #expect(!phone.snapshot.needsForegroundAlarm(at: nearEnd))
+        phone.togglePauseResume(now: nearEnd)
+        phone.addTime(now: nearEnd)
+        #expect(!phone.snapshot.needsForegroundAlarm(at: nearEnd))
+        let end = start.addingTimeInterval(120)
+        phone.tick(now: end)
+        #expect(phone.snapshot.needsForegroundAlarm(at: end))
+        var snoozed = phone
+        snoozed.snooze(now: end)
+        #expect(!snoozed.snapshot.needsForegroundAlarm(at: end))
+        phone.stopRinging(now: end)
+        #expect(!phone.snapshot.needsForegroundAlarm(at: end))
+    }
+
+    @Test("An alarm action can arrive before the first tick after suspension")
+    func actionBeforeTick() {
+        var watch = BoopTimerEngine(origin: .appleWatch)
+        let start = Date(timeIntervalSince1970: 24_000)
+        watch.startImmediate(duration: 60, label: "Quick", now: start)
+        let id = watch.snapshot.timerID
+        let end = start.addingTimeInterval(60)
+        #expect(watch.stopRinging(now: start) == nil)
+        #expect(watch.snooze(now: start) == nil)
+        var phone = watch
+        #expect(watch.stopRinging(now: end) == .stopped)
+        #expect(watch.snapshot.isIdle)
+        #expect(phone.snooze(now: end) == .snoozed(duration: 60))
+        #expect(phone.snapshot.timerID != id)
+        #expect(phone.snapshot.remainingTime(at: end) == 60)
+    }
+
+    @Test("A locked-screen action only targets the expired timer that produced it")
+    func lockedAlarmAction() {
+        var engine = BoopTimerEngine(origin: .iPhone)
+        let start = Date(timeIntervalSince1970: 24_500)
+        let end = start.addingTimeInterval(60)
+        engine.startImmediate(duration: 60, label: "Quick", now: start)
+        let id = engine.snapshot.timerID.uuidString
+        #expect(!engine.snapshot.acceptsAlarmAction(timerID: id, at: start))
+        #expect(engine.snapshot.acceptsAlarmAction(timerID: id, at: end))
+        engine.tick(now: end)
+        #expect(engine.snapshot.acceptsAlarmAction(timerID: id, at: end))
+        #expect(!engine.snapshot.acceptsAlarmAction(timerID: "invalid", at: end))
+        engine.snooze(now: end)
+        let next = end.addingTimeInterval(engine.settings.snoozeDuration)
+        engine.tick(now: next)
+        #expect(!engine.snapshot.acceptsAlarmAction(timerID: id, at: next))
+        let snoozedID = engine.snapshot.timerID.uuidString
+        engine.stopRinging(now: next)
+        #expect(!engine.snapshot.acceptsAlarmAction(timerID: snoozedID, at: next))
+    }
+
+    @Test("Waking after a companion Stop does not restart the alarm", arguments: [60.0, 61.0])
+    func lateWakeAfterStop(stopTime: TimeInterval) {
+        var watch = BoopTimerEngine(origin: .appleWatch)
+        let start = Date(timeIntervalSince1970: 25_000)
+        watch.startImmediate(duration: 60, label: "Quick", now: start)
+        var phone = BoopTimerEngine(origin: .iPhone, snapshot: watch.snapshot)
+        watch.stopRinging(now: start.addingTimeInterval(stopTime))
+        let wake = start.addingTimeInterval(70)
+        phone.reconcile(now: wake)
+        #expect(watch.applyRemoteSnapshot(phone.snapshot, now: wake) == false)
+        #expect(phone.applyRemoteSnapshot(watch.snapshot, now: wake) == true)
+        #expect(phone.snapshot.isIdle)
+    }
+
     @Test("Companion sync uses last-write-wins and catches up expired remote timers")
     func companionSyncMerge() {
         var watchEngine = BoopTimerEngine(origin: .appleWatch)

@@ -160,6 +160,8 @@ public struct BoopTimerEngine: Sendable {
     /// Bottom zone boop while ringing: stops the alarm cleanly.
     @discardableResult
     public mutating func stopRinging(now: Date = Date()) -> BoopFeedbackEvent? {
+        // A notification action can wake the app before the next timer tick.
+        if snapshot.isRunning { tick(now: now) }
         guard snapshot.isRinging else { return nil }
         snapshot = BoopTimerSnapshot(
             timerID: snapshot.timerID,
@@ -173,6 +175,7 @@ public struct BoopTimerEngine: Sendable {
     /// Top zone boop while ringing: starts a snooze countdown.
     @discardableResult
     public mutating func snooze(now: Date = Date()) -> BoopFeedbackEvent? {
+        if snapshot.isRunning { tick(now: now) }
         guard snapshot.isRinging else { return nil }
         let snoozeSec = settings.snoozeDuration
         let snoozeLabel = "Snooze +\(BoopTimeFormatter.formatShortPreset(snoozeSec))"
@@ -219,7 +222,8 @@ public struct BoopTimerEngine: Sendable {
             snapshot = BoopTimerSnapshot(
                 timerID: snapshot.timerID,
                 mode: .ringing(label: label, rangAt: endDate),
-                updatedAt: now,
+                // A late wake on one device must not outrank a Stop on the other.
+                updatedAt: endDate,
                 origin: origin
             )
             return .ringingStarted(label: label)
@@ -239,7 +243,10 @@ public struct BoopTimerEngine: Sendable {
     /// Merges a snapshot received from the companion device using last-write-wins timestamp resolution.
     @discardableResult
     public mutating func applyRemoteSnapshot(_ remote: BoopTimerSnapshot, now: Date = Date()) -> Bool {
-        guard remote.updatedAt > snapshot.updatedAt else { return false }
+        // Stop wins even if it arrived on the exact tick that rang on the companion.
+        let simultaneousStop = remote.timerID == snapshot.timerID && remote.isIdle &&
+            snapshot.isRinging && remote.updatedAt == snapshot.updatedAt
+        guard remote.updatedAt > snapshot.updatedAt || simultaneousStop else { return false }
         snapshot = remote
         _ = tick(now: now)
         return true

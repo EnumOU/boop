@@ -9,6 +9,9 @@ import WidgetKit
 @Observable
 @MainActor
 final class BoopPhoneController: NSObject {
+    static let shared = BoopPhoneController()
+    private var isActive = false
+    private var foregroundAlarmID: UUID?
     private let store = BoopSharedStore()
     private let alarmService = BoopAlarmKitService()
     private let feedback = BoopPhoneFeedbackService()
@@ -45,8 +48,9 @@ final class BoopPhoneController: NSObject {
             guard let self else { return }
             self.syncStatusLabel = self.connectivity.statusLabel
             self.isCompanionActive = self.connectivity.isCompanionActive
-            // Application context replaces earlier messages. Retry saved preferences on activation.
-            if self.settings.updatedAt > BoopSettings.default.updatedAt {
+            // A notification or alarm action can stop the timer before WCSession activates.
+            if self.snapshot.updatedAt.timeIntervalSince1970 > 0 ||
+                self.settings.updatedAt > BoopSettings.default.updatedAt {
                 self.connectivity.send(snapshot: self.snapshot, settings: self.settings)
             }
         }
@@ -63,7 +67,17 @@ final class BoopPhoneController: NSObject {
         startTicker()
     }
 
-    func onAppBecomeActive() {
+    func setActive(_ active: Bool) {
+        isActive = active
+        guard active else {
+            if snapshot.isRinging { feedback.stopRingingLoop() }
+            // If we leave during the final seconds or while ringing, restore system delivery.
+            if foregroundAlarmID == snapshot.timerID {
+                foregroundAlarmID = nil
+                scheduleSystemAlarm()
+            }
+            return
+        }
         reconcileState()
         Task {
             await alarmService.requestAuthorizationIfNeeded()
@@ -78,13 +92,9 @@ final class BoopPhoneController: NSObject {
                 boopToStep()
             }
         case "stop":
-            if snapshot.isRinging {
-                stopRinging()
-            }
+            stopRinging()
         case "snooze":
-            if snapshot.isRinging {
-                snoozeRinging()
-            }
+            snoozeRinging()
         default:
             break
         }
@@ -115,18 +125,13 @@ final class BoopPhoneController: NSObject {
         persistAndBroadcast()
         updateIdleTimer()
 
+        foregroundAlarmID = nil
         switch snapshot.mode {
         case .paused:
             alarmService.pause(id: snapshot.timerID)
         case .running(_, let endDate, let label):
-            let remaining = max(1, endDate.timeIntervalSince(current))
-            Task {
-                await alarmService.resume(
-                    id: snapshot.timerID,
-                    remainingDuration: remaining,
-                    snoozeDuration: settings.snoozeDuration,
-                    label: label
-                )
+            if !takeOverAlarmIfNeeded() {
+                alarmService.resume(id: snapshot.timerID, endDate: endDate, label: label)
             }
         default:
             break
@@ -146,6 +151,7 @@ final class BoopPhoneController: NSObject {
         let activeID = snapshot.timerID
         guard let event = engine.cancel(now: current) else { return }
         feedback.handle(event, spokenEnabled: settings.spokenFeedbackEnabled, voicePack: settings.voicePack)
+        foregroundAlarmID = nil
         alarmService.stop(id: activeID)
         persistAndBroadcast()
         updateIdleTimer()
@@ -157,6 +163,7 @@ final class BoopPhoneController: NSObject {
         let activeID = snapshot.timerID
         guard let event = engine.stopRinging(now: current) else { return }
         feedback.handle(event, spokenEnabled: settings.spokenFeedbackEnabled, voicePack: settings.voicePack)
+        foregroundAlarmID = nil
         alarmService.stop(id: activeID)
         persistAndBroadcast()
         updateIdleTimer()
@@ -203,19 +210,36 @@ final class BoopPhoneController: NSObject {
         persistAndBroadcast()
         updateIdleTimer()
 
-        if scheduleAlarm, case .running(_, let endDate, let label) = snapshot.mode {
-            let duration = max(1, endDate.timeIntervalSince(now))
-            let id = snapshot.timerID
-            let snooze = settings.snoozeDuration
-            Task {
-                await alarmService.scheduleTimer(
-                    id: id,
-                    duration: duration,
-                    snoozeDuration: snooze,
-                    label: label
-                )
-            }
+        if scheduleAlarm { scheduleSystemAlarm() }
+    }
+
+    private func scheduleSystemAlarm() {
+        foregroundAlarmID = nil
+        guard !takeOverAlarmIfNeeded() else { return }
+        switch snapshot.mode {
+        case .running(_, let endDate, let label):
+            alarmService.scheduleTimer(id: snapshot.timerID, endDate: endDate, label: label)
+        case .ringing(let label, _):
+            alarmService.scheduleTimer(id: snapshot.timerID, endDate: Date(), label: label)
+        default:
+            break
         }
+    }
+
+    // Keep AlarmKit's countdown until just before expiry. Its alert would cover the boop targets.
+    @discardableResult
+    private func takeOverAlarmIfNeeded() -> Bool {
+        guard isActive, snapshot.needsForegroundAlarm(at: now) else { return false }
+        if foregroundAlarmID != snapshot.timerID {
+            foregroundAlarmID = snapshot.timerID
+            alarmService.stop(id: snapshot.timerID)
+        }
+        return true
+    }
+
+    private func presentRingingControls() {
+        guard takeOverAlarmIfNeeded() else { return }
+        feedback.startRingingLoop(spokenEnabled: settings.spokenFeedbackEnabled, voicePack: settings.voicePack)
     }
 
     private func persistAndBroadcast() {
@@ -230,8 +254,9 @@ final class BoopPhoneController: NSObject {
         if let event = engine.reconcile(now: current) {
             handleTickEvent(event)
         } else if snapshot.isRinging {
-            feedback.startRingingLoop(spokenEnabled: settings.spokenFeedbackEnabled, voicePack: settings.voicePack)
+            presentRingingControls()
         } else {
+            takeOverAlarmIfNeeded()
             feedback.stopRingingLoop()
         }
         store.saveSnapshot(engine.snapshot)
@@ -248,6 +273,8 @@ final class BoopPhoneController: NSObject {
                 self.now = current
                 if let event = self.engine.tick(now: current) {
                     self.handleTickEvent(event)
+                } else if self.snapshot.isRunning {
+                    self.takeOverAlarmIfNeeded()
                 }
             }
         }
@@ -258,10 +285,8 @@ final class BoopPhoneController: NSObject {
         case .timerStarted:
             commitLocalChange(event: event, scheduleAlarm: true)
         case .ringingStarted:
-            feedback.handle(event, spokenEnabled: settings.spokenFeedbackEnabled, voicePack: settings.voicePack)
-            store.saveSnapshot(engine.snapshot)
-            connectivity.send(snapshot: engine.snapshot, settings: engine.settings)
-            WidgetCenter.shared.reloadAllTimelines()
+            presentRingingControls()
+            persistAndBroadcast()
             updateIdleTimer()
         default:
             feedback.handle(event, spokenEnabled: settings.spokenFeedbackEnabled, voicePack: settings.voicePack)
@@ -286,28 +311,17 @@ final class BoopPhoneController: NSObject {
             changed = true
 
             // Mirror remote timer changes into iPhone AlarmKit + foreground ringing
-            switch engine.snapshot.mode {
-            case .running(_, let endDate, let label):
-                if wasRinging { feedback.stopRingingLoop() }
-                let remaining = max(1, endDate.timeIntervalSince(current))
-                let id = engine.snapshot.timerID
-                let snooze = engine.settings.snoozeDuration
-                Task {
-                    await alarmService.scheduleTimer(
-                        id: id,
-                        duration: remaining,
-                        snoozeDuration: snooze,
-                        label: label
-                    )
-                }
+            if wasRinging && !snapshot.isRinging { feedback.stopRingingLoop() }
+            if !snapshot.isRinging { foregroundAlarmID = nil }
+            switch snapshot.mode {
+            case .running:
+                scheduleSystemAlarm()
             case .paused:
-                if wasRinging { feedback.stopRingingLoop() }
-                alarmService.pause(id: engine.snapshot.timerID)
+                alarmService.pause(id: snapshot.timerID)
             case .idle, .arming:
-                if wasRinging { feedback.stopRingingLoop() }
-                Task { await alarmService.cancelAll() }
+                alarmService.cancelAll()
             case .ringing:
-                feedback.startRingingLoop(spokenEnabled: settings.spokenFeedbackEnabled, voicePack: settings.voicePack)
+                presentRingingControls()
             }
         }
 
@@ -334,27 +348,13 @@ final class BoopPhoneController: NSObject {
                 _ = engine.togglePauseResume(now: current)
                 persistAndBroadcast()
                 updateIdleTimer()
-            } else if snapshot.isRinging {
-                _ = engine.snooze(now: current)
-                feedback.stopRingingLoop()
-                persistAndBroadcast()
-                updateIdleTimer()
             }
         case .alerting:
-            if snapshot.isRunning {
-                _ = engine.tick(now: current)
-                feedback.startRingingLoop(spokenEnabled: settings.spokenFeedbackEnabled, voicePack: settings.voicePack)
-                persistAndBroadcast()
-                updateIdleTimer()
+            if let event = engine.tick(now: current) {
+                handleTickEvent(event)
             }
         case .scheduled:
-            // Alarm was dismissed/stopped externally from Lock Screen.
-            if !snapshot.isIdle {
-                _ = engine.cancel(now: current)
-                feedback.stopRingingLoop()
-                persistAndBroadcast()
-                updateIdleTimer()
-            }
+            break
         @unknown default:
             break
         }
@@ -370,7 +370,12 @@ extension BoopPhoneController: UNUserNotificationCenterDelegate {
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification
     ) async -> UNNotificationPresentationOptions {
-        [.banner, .sound]
+        // Boop itself fills the foreground with Stop and Snooze.
+        if notification.request.content.categoryIdentifier == BoopNotificationConstants.categoryID,
+           await isActive {
+            return []
+        }
+        return [.banner, .sound]
     }
 
     nonisolated func userNotificationCenter(
@@ -378,7 +383,9 @@ extension BoopPhoneController: UNUserNotificationCenterDelegate {
         didReceive response: UNNotificationResponse
     ) async {
         let actionID = response.actionIdentifier
+        let id = response.notification.request.content.userInfo["timerID"] as? String
         await MainActor.run {
+            if let id, !self.snapshot.acceptsAlarmAction(timerID: id, at: Date()) { return }
             switch actionID {
             case BoopNotificationConstants.stopActionID:
                 self.stopRinging()

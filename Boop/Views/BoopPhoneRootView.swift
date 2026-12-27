@@ -39,6 +39,9 @@ struct BoopPhoneRootView: View {
         }
         .preferredColorScheme(lightSurface ? .light : .dark)
         .statusBarHidden(controller.snapshot.isRinging)
+        .onChange(of: controller.snapshot.isRinging) { _, ringing in
+            if ringing { showingSettings = false }
+        }
         .sheet(isPresented: $showingSettings, onDismiss: controller.stopVoicePreview) {
             BoopSettingsSheet(
                 settings: controller.settings,

@@ -12,7 +12,13 @@ On iPhone, tap a preset to start it immediately. On Apple Watch, tap anywhere to
 | Tap twice | Add a minute by default |
 | Hold for 1.2 seconds | Cancel |
 
-When the timer rings, tap **Stop** or snooze it. You can adjust the presets, timing, voice feedback and appearance in Settings. On the watch, hold the idle screen to change the theme.
+When the timer rings with Boop open, tap anywhere in the large red area to **Stop** or the yellow area to **Snooze**.
+
+With alarm access enabled, iPhone uses the system alarm while the screen is locked. Tap the red **Boop to Stop** button once to silence it without opening Boop. The system Stop control also works. To snooze, open Boop while the timer is ringing. If alarm access is off, expand the timer notification for Stop and Snooze.
+
+Apple Watch can also receive the iPhone system alarm. Its layout is controlled by watchOS. Boop’s own expanded Watch notification has the large red and yellow controls when the Watch is unlocked.
+
+You can adjust the presets, timing, voice feedback and appearance in Settings. On the watch, hold the idle screen to change the theme.
 
 ## Run locally
 
@@ -30,7 +36,9 @@ Run the shared timer, synchronization and speech tests on a Mac.
 swift test --package-path Packages/BoopCore
 ```
 
-Build both simulator targets from the command line.
+To test the alarm buttons, run the app in Xcode with normal simulator signing and allow alarms. Start **Quick**, lock the simulator, then tap **Boop to Stop** when it rings. The phone should stay locked. Reopen Boop and check that it shows the idle screen.
+
+The unsigned builds below check compilation only.
 
 ```sh
 xcodebuild -project Boop.xcodeproj -scheme Boop \

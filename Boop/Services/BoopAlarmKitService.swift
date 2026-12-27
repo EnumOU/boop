@@ -1,5 +1,6 @@
 import ActivityKit
 import AlarmKit
+import AppIntents
 import BoopCore
 import Foundation
 import SwiftUI
@@ -15,6 +16,7 @@ final class BoopAlarmKitService {
 
     private(set) var authorizationStatus: AuthorizationStatus = .unknown
     private var scheduledAlarmID: UUID?
+    private var scheduleTask: Task<Void, Never>?
     private var observationTask: Task<Void, Never>?
     private let fallbackNotificationID = "boop.timer.fallback.notification"
 
@@ -57,31 +59,36 @@ final class BoopAlarmKitService {
         _ = try? await center.requestAuthorization(options: [.alert, .sound, .badge])
     }
 
-    func scheduleTimer(
-        id: UUID,
-        duration: TimeInterval,
-        snoozeDuration: TimeInterval,
-        label: String
-    ) async {
-        await cancelAll()
-        let safeDuration = max(1, duration)
-        let safeSnooze = max(15, snoozeDuration)
+    func scheduleTimer(id: UUID, endDate: Date, label: String) {
+        // Serialize replacements, including a return to the background during handoff.
+        let previous = scheduleTask
+        cancelAll()
+        scheduleTask = Task { [weak self] in
+            await previous?.value
+            guard let self, !Task.isCancelled else { return }
+            await self.installTimer(id: id, endDate: endDate, label: label)
+        }
+    }
 
+    private func installTimer(id: UUID, endDate: Date, label: String) async {
         if authorizationStatus == .unknown {
             await requestAuthorizationIfNeeded()
         }
 
+        guard !Task.isCancelled else { return }
+        let safeDuration = max(1, endDate.timeIntervalSinceNow)
         if authorizationStatus == .authorized {
             do {
-                let snoozeText = "+\(BoopTimeFormatter.formatShortPreset(safeSnooze))"
                 let alertTitle = LocalizedStringResource(stringLiteral: "\(label) Done")
                 let countdownTitle = LocalizedStringResource(stringLiteral: label)
                 let pausedTitle = LocalizedStringResource(stringLiteral: "\(label) Paused")
 
-                let snoozeButton = AlarmButton(
-                    text: LocalizedStringResource(stringLiteral: snoozeText),
+                // The system owns the primary Stop control (which may require a slide).
+                // Use the prominent tap target for a background Stop, even when locked.
+                let boopButton = AlarmButton(
+                    text: "Boop to Stop",
                     textColor: .white,
-                    systemImageName: "plus.circle.fill"
+                    systemImageName: "stop.fill"
                 )
                 let pauseButton = AlarmButton(
                     text: "Pause",
@@ -98,8 +105,8 @@ final class BoopAlarmKitService {
                 if #available(iOS 26.1, *) {
                     alertPresentation = AlarmPresentation.Alert(
                         title: alertTitle,
-                        secondaryButton: snoozeButton,
-                        secondaryButtonBehavior: .countdown
+                        secondaryButton: boopButton,
+                        secondaryButtonBehavior: .custom
                     )
                 } else {
                     let stopButton = AlarmButton(
@@ -110,8 +117,8 @@ final class BoopAlarmKitService {
                     alertPresentation = AlarmPresentation.Alert(
                         title: alertTitle,
                         stopButton: stopButton,
-                        secondaryButton: snoozeButton,
-                        secondaryButtonBehavior: .countdown
+                        secondaryButton: boopButton,
+                        secondaryButtonBehavior: .custom
                     )
                 }
 
@@ -130,20 +137,26 @@ final class BoopAlarmKitService {
                 let attributes = AlarmAttributes<BoopAlarmMetadata>(
                     presentation: presentation,
                     metadata: BoopAlarmMetadata(label: label),
-                    tintColor: BoopColors.brandPink
+                    tintColor: BoopColors.stopPulseDark
                 )
 
                 let config = AlarmManager.AlarmConfiguration<BoopAlarmMetadata>(
                     countdownDuration: Alarm.CountdownDuration(
                         preAlert: safeDuration,
-                        postAlert: safeSnooze
+                        postAlert: nil
                     ),
                     schedule: nil,
                     attributes: attributes,
+                    stopIntent: StopBoopAlarm(timerID: id),
+                    secondaryIntent: StopBoopAlarm(timerID: id),
                     sound: .default
                 )
 
                 _ = try await AlarmManager.shared.schedule(id: id, configuration: config)
+                guard !Task.isCancelled else {
+                    try? AlarmManager.shared.cancel(id: id)
+                    return
+                }
                 scheduledAlarmID = id
                 return
             } catch {
@@ -151,17 +164,20 @@ final class BoopAlarmKitService {
             }
         }
 
-        await scheduleFallbackNotification(duration: safeDuration, label: label)
+        guard !Task.isCancelled else { return }
+        await scheduleFallbackNotification(id: id, duration: max(1, endDate.timeIntervalSinceNow), label: label)
+        if Task.isCancelled { cancelFallbackNotification() }
     }
 
     func pause(id: UUID) {
+        scheduleTask?.cancel()
         if let activeID = scheduledAlarmID, activeID == id {
             try? AlarmManager.shared.pause(id: activeID)
         }
         cancelFallbackNotification()
     }
 
-    func resume(id: UUID, remainingDuration: TimeInterval, snoozeDuration: TimeInterval, label: String) async {
+    func resume(id: UUID, endDate: Date, label: String) {
         if let activeID = scheduledAlarmID, activeID == id, authorizationStatus == .authorized {
             do {
                 try AlarmManager.shared.resume(id: activeID)
@@ -170,26 +186,20 @@ final class BoopAlarmKitService {
                 // Re-schedule cleanly below if resume failed
             }
         }
-        await scheduleTimer(id: id, duration: remainingDuration, snoozeDuration: snoozeDuration, label: label)
+        scheduleTimer(id: id, endDate: endDate, label: label)
     }
 
     func stop(id: UUID) {
-        if let activeID = scheduledAlarmID {
-            try? AlarmManager.shared.stop(id: activeID)
-            try? AlarmManager.shared.cancel(id: activeID)
-            scheduledAlarmID = nil
-        } else {
-            try? AlarmManager.shared.stop(id: id)
-            try? AlarmManager.shared.cancel(id: id)
-        }
+        scheduleTask?.cancel()
+        scheduledAlarmID = nil
+        try? AlarmManager.shared.stop(id: id)
+        try? AlarmManager.shared.cancel(id: id)
         cancelFallbackNotification()
     }
 
-    func cancelAll() async {
-        if let activeID = scheduledAlarmID {
-            try? AlarmManager.shared.cancel(id: activeID)
-            scheduledAlarmID = nil
-        }
+    func cancelAll() {
+        scheduleTask?.cancel()
+        scheduledAlarmID = nil
         if let existing = try? AlarmManager.shared.alarms {
             for alarm in existing {
                 try? AlarmManager.shared.cancel(id: alarm.id)
@@ -198,11 +208,12 @@ final class BoopAlarmKitService {
         cancelFallbackNotification()
     }
 
-    private func scheduleFallbackNotification(duration: TimeInterval, label: String) async {
+    private func scheduleFallbackNotification(id: UUID, duration: TimeInterval, label: String) async {
         let center = UNUserNotificationCenter.current()
         let content = UNMutableNotificationContent()
         content.title = "Boop · \(label) Done"
-        content.body = "Tap to stop or snooze +1 min."
+        content.body = "Tap to open Stop and Snooze."
+        content.userInfo = ["timerID": id.uuidString]
         content.sound = .defaultCritical
         content.interruptionLevel = .timeSensitive
         content.categoryIdentifier = BoopNotificationConstants.categoryID
@@ -228,9 +239,8 @@ final class BoopAlarmKitService {
                     if let match = alarms.first(where: { $0.id == trackedID }) {
                         self.onExternalAlarmStateChange?(trackedID, match.state)
                     } else {
-                        // Alarm was stopped/dismissed from Lock Screen or Dynamic Island.
+                        // A foreground handoff also removes the alarm. Only a Stop action ends the timer.
                         self.scheduledAlarmID = nil
-                        self.onExternalAlarmStateChange?(trackedID, .scheduled)
                     }
                 }
             }
@@ -246,7 +256,7 @@ enum BoopNotificationConstants {
     static func registerCategories() {
         let snooze = UNNotificationAction(
             identifier: snoozeActionID,
-            title: "+1 Min",
+            title: "Snooze",
             options: []
         )
         let stop = UNNotificationAction(
@@ -256,10 +266,34 @@ enum BoopNotificationConstants {
         )
         let category = UNNotificationCategory(
             identifier: categoryID,
-            actions: [snooze, stop],
+            actions: [stop, snooze],
             intentIdentifiers: [],
             options: [.customDismissAction]
         )
         UNUserNotificationCenter.current().setNotificationCategories([category])
+    }
+}
+
+struct StopBoopAlarm: LiveActivityIntent {
+    static let title: LocalizedStringResource = "Stop Boop Alarm"
+    static let isDiscoverable = false
+    static let supportedModes: IntentModes = .background
+    static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
+
+    @Parameter(title: "Timer ID") var timerID: String
+
+    init() {}
+
+    init(timerID: UUID) {
+        self.timerID = timerID.uuidString
+    }
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        let controller = BoopPhoneController.shared
+        if controller.snapshot.acceptsAlarmAction(timerID: timerID, at: Date()) {
+            controller.stopRinging()
+        }
+        return .result()
     }
 }

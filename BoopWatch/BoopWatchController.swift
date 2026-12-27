@@ -7,6 +7,9 @@ import WidgetKit
 @Observable
 @MainActor
 final class BoopWatchController: NSObject {
+    // Notification controls and the app must operate on the same engine and WCSession.
+    static let shared = BoopWatchController()
+    private var isActive = false
     private let store = BoopSharedStore()
     private let feedback = BoopWatchFeedbackService()
     private let notifications = BoopWatchNotificationService()
@@ -38,8 +41,9 @@ final class BoopWatchController: NSObject {
         connectivity.onStatusChange = { [weak self] in
             guard let self else { return }
             self.isPhoneReachable = self.connectivity.isReachable
-            // Application context replaces earlier messages. Retry saved preferences on activation.
-            if self.settings.updatedAt > BoopSettings.default.updatedAt {
+            // A notification or alarm action can stop the timer before WCSession activates.
+            if self.snapshot.updatedAt.timeIntervalSince1970 > 0 ||
+                self.settings.updatedAt > BoopSettings.default.updatedAt {
                 self.connectivity.send(snapshot: self.snapshot, settings: self.settings)
             }
         }
@@ -52,7 +56,17 @@ final class BoopWatchController: NSObject {
         startTicker()
     }
 
-    func onAppBecomeActive() {
+    func setActive(_ active: Bool) {
+        guard active != isActive else { return }
+        isActive = active
+        guard active else {
+            if snapshot.isRinging {
+                feedback.stopRingingLoop()
+                // The wrist dropped after the foreground had already cleared the notification.
+                notifications.scheduleTimerNotification(id: snapshot.timerID, duration: 1, label: snapshot.displayLabel)
+            }
+            return
+        }
         reconcileState()
         Task {
             await notifications.requestAuthorizationIfNeeded()
@@ -159,7 +173,7 @@ final class BoopWatchController: NSObject {
         if let event = engine.reconcile(now: current) {
             handleTickEvent(event, now: current)
         } else if snapshot.isRinging {
-            feedback.startRingingLoop(spokenEnabled: settings.spokenFeedbackEnabled, voicePack: settings.voicePack)
+            presentRingingControls()
         } else {
             feedback.stopRingingLoop()
         }
@@ -182,24 +196,26 @@ final class BoopWatchController: NSObject {
     }
 
     private func handleTickEvent(_ event: BoopFeedbackEvent, now current: Date) {
-        feedback.handle(event, spokenEnabled: settings.spokenFeedbackEnabled, voicePack: settings.voicePack)
-        switch event {
-        case .timerStarted:
-            syncLocalNotificationForCurrentState(now: current)
-        case .ringingStarted:
-            notifications.cancelTimerNotification()
-        default:
-            break
+        if case .ringingStarted = event {
+            presentRingingControls()
+        } else {
+            feedback.handle(event, spokenEnabled: settings.spokenFeedbackEnabled, voicePack: settings.voicePack)
+            if case .timerStarted = event { syncLocalNotificationForCurrentState(now: current) }
         }
         persistAndBroadcast()
+    }
+
+    private func presentRingingControls() {
+        // While the wrist is down, leave the interactive notification in place.
+        guard isActive else { return }
+        notifications.cancelTimerNotification()
+        feedback.startRingingLoop(spokenEnabled: settings.spokenFeedbackEnabled, voicePack: settings.voicePack)
     }
 
     private func syncLocalNotificationForCurrentState(now current: Date) {
         if case .running(_, let endDate, let label) = engine.snapshot.mode {
             let remaining = max(1, endDate.timeIntervalSince(current))
-            Task {
-                await notifications.scheduleTimerNotification(duration: remaining, label: label)
-            }
+            notifications.scheduleTimerNotification(id: snapshot.timerID, duration: remaining, label: label)
         } else {
             notifications.cancelTimerNotification()
         }
@@ -229,8 +245,7 @@ final class BoopWatchController: NSObject {
             changed = true
 
             if engine.snapshot.isRinging {
-                feedback.startRingingLoop(spokenEnabled: settings.spokenFeedbackEnabled, voicePack: settings.voicePack)
-                notifications.cancelTimerNotification()
+                presentRingingControls()
             } else {
                 if wasRinging { feedback.stopRingingLoop() }
                 syncLocalNotificationForCurrentState(now: current)
@@ -248,7 +263,12 @@ extension BoopWatchController: UNUserNotificationCenterDelegate {
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification
     ) async -> UNNotificationPresentationOptions {
-        [.banner, .sound]
+        // Boop itself fills the foreground with Stop and Snooze.
+        if notification.request.content.categoryIdentifier == BoopWatchNotificationService.categoryID,
+           await isActive {
+            return []
+        }
+        return [.banner, .sound]
     }
 
     nonisolated func userNotificationCenter(
@@ -256,7 +276,9 @@ extension BoopWatchController: UNUserNotificationCenterDelegate {
         didReceive response: UNNotificationResponse
     ) async {
         let actionID = response.actionIdentifier
+        let id = response.notification.request.content.userInfo["timerID"] as? String
         await MainActor.run {
+            if let id, !self.snapshot.acceptsAlarmAction(timerID: id, at: Date()) { return }
             switch actionID {
             case BoopWatchNotificationService.stopActionID:
                 self.stopRinging()

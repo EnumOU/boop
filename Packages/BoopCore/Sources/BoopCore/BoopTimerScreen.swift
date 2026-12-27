@@ -138,8 +138,6 @@ public struct BoopTimerScreen: View {
     private let controller: any BoopTimerControls
     private var theme: BoopTheme { controller.settings.theme }
     private var snapshot: BoopTimerSnapshot { controller.snapshot }
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var pulse = false
 
     public init(controller: any BoopTimerControls) {
         self.controller = controller
@@ -147,7 +145,9 @@ public struct BoopTimerScreen: View {
 
     public var body: some View {
         if snapshot.isRinging {
-            ringing.ignoresSafeArea()
+            BoopRingingControls(settings: controller.settings, label: snapshot.displayLabel,
+                                stop: controller.stopRinging, snooze: controller.snoozeRinging)
+                .ignoresSafeArea()
         } else {
             let colors = theme.timerColors(for: snapshot)
             BoopGestureSurface(
@@ -257,30 +257,49 @@ public struct BoopTimerScreen: View {
         .font(.subheadline)
         .frame(maxWidth: .infinity)
     }
+}
 
-    private var ringing: some View {
+/// The Watch notification and both full-screen timers use the same two tap targets.
+public struct BoopRingingControls: View {
+    private let settings: BoopSettings
+    private let label: String
+    private let stop: () -> Void
+    private let snooze: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var pulse = false
+
+    public init(settings: BoopSettings, label: String, stop: @escaping () -> Void, snooze: @escaping () -> Void) {
+        self.settings = settings
+        self.label = label
+        self.stop = stop
+        self.snooze = snooze
+    }
+
+    public var body: some View {
+        let theme = settings.theme
         let stopColor = Color(boop: theme == .paper ? 0xbc3021 : theme == .pop ? 0xdf2039 : 0xff4638)
-        let snooze = BoopTimeFormatter.formatShortPreset(controller.settings.snoozeDuration)
+        let duration = BoopTimeFormatter.formatShortPreset(settings.snoozeDuration)
         return GeometryReader { geo in
             VStack(spacing: 0) {
-                Button(action: controller.snoozeRinging) {
+                Button(action: snooze) {
                     VStack {
-                        Text("+\(snooze)").font(.system(size: watch ? 24 : 52, weight: .bold, design: theme.fontDesign))
+                        Text("+\(duration)").font(.system(size: watch ? 24 : 52, weight: .bold, design: theme.fontDesign))
                         if !watch { Text("Snooze").font(.headline) }
                     }
                     .foregroundStyle(Color(boop: 0x321908))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(Color(boop: 0xffcb54))
+                    .contentShape(Rectangle())
                 }
                 .frame(height: geo.size.height * 0.35)
-                .accessibilityLabel("Snooze for \(snooze)")
+                .accessibilityLabel("Snooze for \(duration)")
 
-                Button(action: controller.stopRinging) {
+                Button(action: stop) {
                     VStack {
                         if !watch { Image(systemName: "bell.badge").font(.system(size: 60)) }
                         Text(theme == .orbit ? "STOP" : "Stop")
                             .font(.system(size: watch ? 40 : 100, weight: .bold, design: theme.fontDesign))
-                        Text(snapshot.displayLabel + " · Time’s up")
+                        Text(label + " · Time’s up")
                             .font(.system(size: watch ? 12 : 21, weight: .semibold))
                     }
                     .lineLimit(1)
@@ -289,6 +308,7 @@ public struct BoopTimerScreen: View {
                     .padding(.horizontal, 8)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(stopColor.brightness(pulse ? -0.10 : 0))
+                    .contentShape(Rectangle())
                 }
             }
             .buttonStyle(.plain)
